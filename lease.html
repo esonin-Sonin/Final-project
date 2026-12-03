@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Titan Air - FSE aircraft leasing.">
+    <link rel="stylesheet" href="titan_stylesheet.css">
+    <title>Contact | Titan Air</title>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="header">
+            <a class="logo" href="index.html" aria-label="Titan Air home">
+                <img src="assets/titan_logo.webp" alt="Titan Air logo">
+            </a>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a href="index.html">HOME</a>
+                <a href="aircraft.html">AIRCRAFT</a>
+                <a href="contact.html" aria-current="page">CONTACT</a>
+            </nav>
+        </header>
+
+        <main class="lease-main">
+            <section class="lease-request">
+                <h1>REQUEST AN AIRCRAFT LEASE</h1>
+                <p>Fill out the form below to request an aircraft lease.</p>
+
+                <form class="lease-form" id="lease-request-form">
+                    <div class="form-field">
+                        <label for="fse-username">FSE In-Game Username</label>
+                        <input
+                            id="fse-username"
+                            name="fse-username"
+                            type="text"
+                            pattern="\S+"
+                            title="Enter your username without spaces."
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <fieldset class="form-field">
+                        <legend>Discord or forum username</legend>
+                        <div class="username-field">
+                            <input
+                                id="community-username"
+                                name="community-username"
+                                type="text"
+                                pattern="\S+"
+                                title="Enter your username without spaces."
+                                required
+                            >
+                            <div class="username-type">
+                                <label>
+                                    <input type="radio" name="username-type" value="discord" required>
+                                    Discord
+                                </label>
+                                <label>
+                                    <input type="radio" name="username-type" value="forum">
+                                    Forum
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label for="aircraft">Aircraft to be leased</label>
+                        <select id="aircraft" name="aircraft" required>
+                            <option value="" disabled selected>Select an aircraft</option>
+                            <option value="N110TA">N110TA</option>
+                            <option value="N200TA">N200TA</option>
+                            <option value="N315TA">N315TA</option>
+                            <option value="N420TA">N420TA</option>
+                            <option value="N430TA">N430TA</option>
+                            <option value="N570TA">N570TA</option>
+                            <option value="N580TA">N580TA</option>
+                            <option value="N650TA">N650TA</option>
+                            <option value="N660TA">N660TA</option>
+                            <option value="N720TA">N720TA</option>
+                            <option value="N740TA">N740TA</option>
+                            <option value="N750TA">N750TA</option>
+                            <option value="N760TA">N760TA</option>
+                            <option value="N810TA">N810TA</option>
+                            <option value="N915TA">N915TA</option>
+                            <option value="N980TA">N980TA</option>
+                            <option value="N990TA">N990TA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="duration">Duration of lease</label>
+                        <select id="duration" name="duration" required>
+                            <option value="" disabled selected>Select a duration</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="comments">Comments <span>(optional)</span></label>
+                        <textarea id="comments" name="comments" rows="5"></textarea>
+                    </div>
+
+                    <button class="submit-button" type="submit">Submit</button>
+                </form>
+                <br>
+                <p id="lease-confirmation" role="status" aria-live="polite" hidden>
+                    Thank you for submitting a lease request. We will get back to you via your preferred method of contact as soon as possible.
+                </p>
+            </section>
+        </main>
+
+        <footer class="footer" id="footer">
+            <p>&copy; 2026 TITAN AIR</p>
+            <nav class="nav" aria-label="Footer navigation">
+                <a href="index.html">HOME</a>
+                <a href="aircraft.html">AIRCRAFT</a>
+                <a href="lease.html">LEASE</a>
+            </nav>
+        </footer>
+    </div>
+    <script>
+        document.getElementById("lease-request-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            document.getElementById("lease-confirmation").hidden = false;
+        });
+    </script>
+</body>
+</html>

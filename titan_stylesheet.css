@@ -77,14 +77,13 @@ main {
 }
 
 .hero {
-    height: clamp(240px, 32vw, 390px);
-    margin-top: 25px;
+    width: min(100%, 600px);
+    aspect-ratio: 16 / 9;
+    margin: 25px auto 0;
     overflow: hidden;
-    border: 1px solid var(--text);
-    background: var(--secondary);
 }
 
-.hero img {
+.hero video {
     display: block;
     width: 100%;
     height: 100%;
@@ -107,6 +106,111 @@ main {
     font-size: 16px;
     line-height: 1.5;
 }
+
+.lease-main {
+    padding-top: 28px;
+}
+
+.lease-request {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.lease-request h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.lease-request > p {
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.lease-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.form-field label,
+.form-field legend {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-field label span {
+    font-weight: 400;
+}
+
+.form-field input[type="text"],
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--text);
+    border-radius: 0;
+    background: #ffffff;
+    color: var(--text);
+    font: inherit;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible,
+.submit-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.username-field {
+    display: grid;
+    gap: 10px;
+}
+
+.username-type {
+    display: flex;
+    gap: 18px;
+}
+
+.username-type label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 400;
+}
+
+.submit-button {
+    justify-self: start;
+    min-width: 120px;
+    padding: 11px 20px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #246eb5;
+    border-color: #246eb5;
+}
+
+
 
 .fleet-main {
     padding-top: 28px;
@@ -236,7 +340,8 @@ main {
     }
 
     .fleet h1,
-    .aircraft-details h2 {
+    .aircraft-details h2,
+    .lease-request h1 {
         font-size: 20px;
     }
 
